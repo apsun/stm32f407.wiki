@@ -30,9 +30,7 @@ be resumed using state from this register)
 PRIMASK, BASEPRI, FAULTMASK, and CONTROL are "global" configuration registers.
 The first 3 control interrupt priority. CONTROL.nPRIV controls execution
 privilege (kind of like rings in x86), CONTROL.SPSEL controls which stack
-is used (see below).
-
-# Interrupts/exceptions
+is used.
 
 There are two stacks in ARMv7-M, SP_main and SP_process. These are "banked"
 registers, meaning that when you refer to the SP register, it chooses one
@@ -42,6 +40,20 @@ execute on SP_main. Outside of exception handlers ("thread mode"), the
 processor can choose to either execute on SP_main or SP_process by setting
 the SPSEL bit in the CONTROL register to 1 (process) or 0 (main). Writes
 to this register must be followed by ISB instruction.
+
+# Interrupts/exceptions
+
+With ARM, "interrupts" as you would call them on x86 are known as exceptions.
+When you see "interrupt" in ARM documentation, it's more like an IRQ on x86.
+On ARMv7-M, there are 512 possible exceptions. The first 32 are "system"
+exceptions, i.e. errors, syscalls, etc. The remaining 496 are for external
+hardware IRQs.
+
+On ARMv7-M, the exception vector table contains **addresses** of the handlers.
+This is different from ARMv7-A, where the exception vector table contains
+**instructions** to execute (which are usually branches to the actual handlers).
+In other words, on ARMv7-M when you get an exception, `PC = VT[exception]`,
+whereas on ARMv7-A, `PC = &VT[exception]`.
 
 When an exception occurs, the processor pushes R0-R3, R12 (IP), R14 (LR), the
 current PC, and PSR. Next, it jumps to the exception handler, changes to the
