@@ -6,7 +6,14 @@ or even flat out wrong.
 # Instruction set
 
 ARMv7-M only supports the Thumb instruction set. Do not compile your code as
-AArch32, it will not work.
+AArch32, it will not work. Normally you can switch the instruction sets by
+changing bit 0 of the target PC value in BX/BLX instructions: 0 = AArch32,
+1 = Thumb. Note that this value is not actually part of the PC register, it's
+just how to encode this information in branches.
+
+Interestingly, when you reference function addresses in GCC on ARMv7-M, it
+will give you an address with the bottom bit automatically set to 1 so it can
+be used for jumps.
 
 # Registers
 
