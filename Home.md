@@ -16,10 +16,10 @@ AArch32, it will not work.
 - R10-R11 are callee-save registers
 - R12-R15 are special registers (IP, SP, LR, PC)
 
-PSR (program status register) is a single 32-bit register. In docs, sometimes
-APSR, IPSR, EPSR is used - these are not separate registers; they are "views"
-into the PSR register. APSR = PSR[27:31], IPSR = PSR[0:8], EPSR = PSR[10:15] +
-PSR[24:26].
+PSR (program status register) is a single 32-bit register similar to EFLAGS on
+x86. In docs, sometimes APSR, IPSR, EPSR is used - these are not separate
+registers; they are "views" into the PSR register. APSR = PSR[27:31],
+IPSR = PSR[0:8], EPSR = PSR[10:15] + PSR[24:26].
 
 - APSR holds the conditional flags (NZCVQ).
 - IPSR holds the exception number when an interrupt occurs.
