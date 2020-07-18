@@ -10,20 +10,20 @@ AArch32, it will not work.
 
 # Registers
 
-R0-R3 are caller-save registers (used for args + return value)
-R4-R8 are callee-save registers
-R9 is a special register, but is usally considered callee-save
-R10-R11 are callee-save registers
-R12-R15 are special registers (IP, SP, LR, PC)
+- R0-R3 are caller-save registers (used for args + return value)
+- R4-R8 are callee-save registers
+- R9 is a special register, but is usally considered callee-save
+- R10-R11 are callee-save registers
+- R12-R15 are special registers (IP, SP, LR, PC)
 
 PSR (program status register) is a single 32-bit register. In docs, sometimes
 APSR, IPSR, EPSR is used - these are not separate registers; they are "views"
 into the PSR register. APSR = PSR[27:31], IPSR = PSR[0:8], EPSR = PSR[10:15] +
 PSR[24:26].
 
-APSR holds the conditional flags (NZCVQ).
-IPSR holds the exception number when an interrupt occurs.
-EPSR holds the Thumb state (always 1 on ARMv7-M) and exception resume state
+- APSR holds the conditional flags (NZCVQ).
+- IPSR holds the exception number when an interrupt occurs.
+- EPSR holds the Thumb state (always 1 on ARMv7-M) and exception resume state
 (e.g. if a STM instruction is interrupted in the middle of execution, it can
 be resumed using state from this register)
 
@@ -55,7 +55,7 @@ In AAPCS (the calling convention of ARM), the stack should be 8 byte aligned
 upon function entry. Since interrupts can happen at any time, there is a
 STKALIGN bit in the CCR register that will make the processor automatically
 push a dummy value if the stack is not 8 byte aligned. It remembers whether
-it pushed this dummy value by setting bit 9 of the xPSR value it saved on
+it pushed this dummy value by setting bit 9 of the PSR value it saved on
 the stack if it pushed the dummy value.
 
 To return from an interrupt handler, you set PC to a value with the pattern
