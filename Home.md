@@ -52,7 +52,7 @@ to this register must be followed by ISB instruction.
 
 With ARM, "interrupts" as you would call them on x86 are known as exceptions.
 When you see "interrupt" in ARM documentation, it's more like an IRQ on x86.
-On ARMv7-M, there are 512 possible exceptions. The first 32 are "system"
+On ARMv7-M, there are 512 possible exceptions. The first 16 are "system"
 exceptions, i.e. errors, syscalls, etc. The remaining 496 are for external
 hardware IRQs.
 
