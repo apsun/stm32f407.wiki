@@ -29,13 +29,13 @@ registers; they are "views" into the PSR register. APSR = PSR[27:31],
 IPSR = PSR[0:8], EPSR = PSR[10:15] + PSR[24:26].
 
 - APSR holds the conditional flags (NZCVQ).
-- IPSR holds the exception number when an interrupt occurs.
+- IPSR holds the exception number when an exception occurs.
 - EPSR holds the Thumb state (always 1 on ARMv7-M) and exception resume state
 (e.g. if a STM instruction is interrupted in the middle of execution, it can
 be resumed using state from this register)
 
 PRIMASK, BASEPRI, FAULTMASK, and CONTROL are "global" configuration registers.
-The first 3 control interrupt priority. CONTROL.nPRIV controls execution
+The first 3 control exception priority. CONTROL.nPRIV controls execution
 privilege (kind of like rings in x86), CONTROL.SPSEL controls which stack
 is used.
 
@@ -64,25 +64,25 @@ whereas on ARMv7-A, `PC = &VT[exception]`.
 
 When an exception occurs, the processor pushes R0-R3, R12 (IP), R14 (LR), the
 current PC, and PSR. Next, it jumps to the exception handler, changes to the
-SP_main stack, and updates status registers. The low 9 bits of IPSR are set to
-the exception number. PC is set to a magic value (see below) that can be used
+SP_main stack (if not already on it), and updates status registers. ISPR is set
+to the exception number. LR is set to a magic value (see below) that can be used
 to return to the state before the exception. Note that since R0-R3 are saved,
-generally no assembly linkage is required to write interrupt handlers; you can
-point interrupt handlers directly to C functions.
+generally no assembly linkage is required to write exception handlers; you can
+point exception handlers directly to C functions.
 
 In AAPCS (the calling convention of ARM), the stack should be 8 byte aligned
-upon function entry. Since interrupts can happen at any time, there is a
+upon function entry. Since exceptions can happen at any time, there is a
 STKALIGN bit in the CCR register that will make the processor automatically
 push a dummy value if the stack is not 8 byte aligned. It remembers whether
 it pushed this dummy value by setting bit 9 of the PSR value it saved on
 the stack if it pushed the dummy value.
 
-To return from an interrupt handler, you set PC to a value with the pattern
+To return from an exception handler, you set PC to a value with the pattern
 0xFFFFFFFN. Note that ARM reserves addresses above 0xE0000000, so this
 can't be a valid normal program address. In this context, N is 4 bits that
 control whether the processor returns to handler/thread mode and main/process
 stack. 0b0001 = handler+main, 0b1001 = thread+main, 0b1101 = thread+process.
 
 This is very different from x86, where the original state of the
-processor is saved on the handler stack. On ARMv7-M, the state of the
-processor is saved on the interrupted code's stack.
+processor is saved on the handler's stack. On ARMv7-M, the original state of
+the processor is saved on the interrupted code's stack.
