@@ -66,9 +66,9 @@ When an exception occurs, the processor pushes R0-R3, R12 (IP), R14 (LR), the
 current PC, and PSR. Next, it jumps to the exception handler, changes to the
 SP_main stack (if not already on it), and updates status registers. ISPR is set
 to the exception number. LR is set to a magic value (see below) that can be used
-to return to the state before the exception. Note that since R0-R3 are saved,
-generally no assembly linkage is required to write exception handlers; you can
-point exception handlers directly to C functions.
+to return to the state before the exception. Note that since R0-R3 and IP are
+automatically saved, generally no assembly linkage is required to write exception
+handlers; you can point exception handlers directly to C functions.
 
 In AAPCS (the calling convention of ARM), the stack should be 8 byte aligned
 upon function entry. Since exceptions can happen at any time, there is a
